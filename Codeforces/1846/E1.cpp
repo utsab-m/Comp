@@ -3,38 +3,40 @@ using namespace std;
 using ll = long long;
 
 const int MAX = 1e6;
-vector<vector<int>> pf(MAX+1);
+vector<set<int>> factors(MAX+1);
 
 void precompute() {
     for (int i=2; i<=MAX; ++i) {
-        if (pf[i].size() == 0) {
-            for (int j=i; j<=MAX; j+=i) {
-                pf[j].push_back(i);
-            }
+        for (int j=i; j<=MAX; j+=i) {
+            factors[j].insert(i);
         }
     }
 }
 
+int helper(int k, int x) {
+    int cnt = -1;
+    while (x != 0) {
+        --x;
+        if (x != 0 && factors[x].find(k) == factors[x].end()) {
+            return -1;
+        }
+        x /= k;
+        ++cnt;
+    }
+    return cnt;
+}
+
 void solve() {
     int n; cin >> n;
-    ll x = 1;
-    if (pf[n].size() < 2) {
-        cout << "NO" << '\n';
-        return;
-    }
 
-    int k = pf[n][0];
-
-    while (n != 0) {
-        n -= x;
-        if (pf[n].size() >= 0 && pf[n][0] != k) {
-            cout << "NO" << '\n';
+    for (int k: factors[n-1]) {
+        if (helper(k, n) >= 2) {
+            cout << "YES" << '\n';
             return;
         }
-        x *= k;
     }
 
-    cout << "YES" << '\n';
+    cout << "NO" << '\n';
 
 }
 
