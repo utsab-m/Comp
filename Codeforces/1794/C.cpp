@@ -7,14 +7,14 @@ const int MOD = 1e9+7;
 void solve() {
     int n; cin >> n;
     vector<int> a(n+1);
-    for (int i=0; i<n; ++i) cin >> a[i];
+    for (int i=0; i<n; ++i) cin >> a[i+1];
     vector<int> ans(n);
     for (int i=1; i<=n; ++i) {
         int an = 1;
         int l=1, r=i;
         while (l <= r) {
             int m = l + (r-l) / 2;
-            if (a[m] / (1.0 * (i+1-m)) >= 1) {
+            if (a[m] >= i+1-m) {
                 an = i+1-m;
                 r=m-1;
             } else {
@@ -24,7 +24,7 @@ void solve() {
         ans[i-1] = an;
     }
     for (int an: ans) {
-        cout << an+1 << ' ';
+        cout << an << ' ';
     }
     cout << '\n';
 }
